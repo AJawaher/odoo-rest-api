@@ -155,8 +155,12 @@ class RestApiClient(models.Model):
         if not self.rate_limit:
             return False
         since = fields.Datetime.now() - timedelta(minutes=1)
+        # calls refused by the limit itself don't count: a client that retries
+        # right after a 429 is not kept blocked (failed calls still count, so a
+        # flood of bad requests is limited too)
         recent = self.env["rest.api.log"].sudo().search_count(
-            [("client_id", "=", self.id), ("create_date", ">=", since)], limit=self.rate_limit)
+            [("client_id", "=", self.id), ("create_date", ">=", since), ("status", "!=", 429)],
+            limit=self.rate_limit)
         return recent >= self.rate_limit
 
     def _get_endpoint(self, route):

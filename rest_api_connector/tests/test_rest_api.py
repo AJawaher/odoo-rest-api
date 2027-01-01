@@ -271,7 +271,7 @@ class TestRestApi(HttpCase):
         self.assertEqual(status, 200)
         self.assertEqual(spec["openapi"], "3.1.0")
         self.assertEqual(set(spec["paths"]["/api/v1/partners"]), {"get", "post"})
-        self.assertEqual(set(spec["paths"]["/api/v1/partners/{id}"]), {"get", "patch"})
+        self.assertEqual(set(spec["paths"]["/api/v1/partners/{id}"]), {"get", "patch", "put"})
         schemas = spec["components"]["schemas"]
         self.assertIn("email", schemas["Partners"]["properties"])
         self.assertEqual(schemas["Partners"]["properties"]["country_id"]["type"], ["object", "null"])
@@ -284,8 +284,13 @@ class TestRestApi(HttpCase):
         self.assertIn("swagger-ui", response.text)
         csp = response.headers["Content-Security-Policy"]
         self.assertIn("default-src 'none'", csp)
-        self.assertIn('integrity="sha384-', response.text)
-        self.assertNotIn("swagger-ui-dist@5/", response.text, "The CDN version must be pinned.")
+        # Swagger UI is bundled: nothing is loaded from a third-party server
+        self.assertNotIn("https://", response.text)
+        self.assertNotIn("https://", csp)
+        for asset in ("swagger-ui.css", "swagger-ui-bundle.js"):
+            path = f"/rest_api_connector/static/lib/swagger-ui/{asset}"
+            self.assertIn(path, response.text)
+            self.assertEqual(self.url_open(path).status_code, 200, f"{asset} is served by Odoo")
 
     # configuration ---------------------------------------------------
 

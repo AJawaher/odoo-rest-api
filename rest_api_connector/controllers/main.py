@@ -250,7 +250,9 @@ class RestApiController(http.Controller):
             while key in schemas or f"{key}Input" in schemas:
                 suffix += 1
                 key = f"{base}{suffix}"
-            schemas[key], schemas[f"{key}Input"] = read_schema, write_schema
+            schemas[key] = read_schema
+            if endpoint.allow_create or endpoint.allow_write:  # no input schema for a read-only endpoint
+                schemas[f"{key}Input"] = write_schema
             ref, input_ref = {"$ref": f"#/components/schemas/{key}"}, {"$ref": f"#/components/schemas/{key}Input"}
             body = {"required": True, "content": {"application/json": {"schema": input_ref}}}
             collection, item = {}, {}
@@ -281,6 +283,8 @@ class RestApiController(http.Controller):
                 item["patch"] = {"tags": tag, "summary": f"Update a {endpoint.model_id.name}",
                                  "parameters": [id_param], "requestBody": body,
                                  "responses": responses(200, ref, "Updated")}
+                # PUT is accepted too and behaves like PATCH (only the fields sent are changed)
+                item["put"] = {**item["patch"], "summary": f"Update a {endpoint.model_id.name} (same as PATCH)"}
             if endpoint.allow_unlink:
                 item["delete"] = {"tags": tag, "summary": f"Delete a {endpoint.model_id.name}",
                                   "parameters": [id_param],
@@ -307,8 +311,8 @@ class RestApiController(http.Controller):
         nonce = secrets.token_urlsafe(16)
         html = Markup(DOCS_PAGE.replace("{nonce}", nonce))
         csp = (
-            f"default-src 'none'; script-src 'nonce-{nonce}' {SWAGGER_CDN}/; "
-            f"style-src 'unsafe-inline' {SWAGGER_CDN}/; img-src 'self' data:; connect-src 'self'; "
+            f"default-src 'none'; script-src 'nonce-{nonce}' 'self'; "
+            "style-src 'unsafe-inline' 'self'; img-src 'self' data:; connect-src 'self'; "
             "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         )
         return request.make_response(html, headers=[
@@ -318,15 +322,14 @@ class RestApiController(http.Controller):
         ])
 
 
-# Pinned version with Subresource Integrity: a compromised CDN can't inject code.
-SWAGGER_CDN = "https://unpkg.com/swagger-ui-dist@5.36.0"
+# Swagger UI 5.36.0 is bundled in static/lib/swagger-ui (Apache-2.0): the page works
+# offline and loads nothing from a third-party server.
 DOCS_PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <title>Odoo REST API</title>
-  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui.css" crossorigin="anonymous"
-        integrity="sha384-z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH92cwdV41oyINc"/>
+  <link rel="stylesheet" href="/rest_api_connector/static/lib/swagger-ui/swagger-ui.css"/>
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; }
     #key-bar { display: flex; gap: .5rem; padding: .75rem 1rem; background: #714B67; color: #fff; align-items: center; }
@@ -343,8 +346,7 @@ DOCS_PAGE = """<!DOCTYPE html>
   </div>
   <div id="message">Enter an API key to see the endpoints available to that client.</div>
   <div id="swagger"></div>
-  <script src="https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui-bundle.js" crossorigin="anonymous"
-          integrity="sha384-fUpRgC19yPykTqzdrUbdAg8NTiu16NEKf9U12J+IJWCg8/1mEI8f2+PEIz60Wyd+"></script>
+  <script src="/rest_api_connector/static/lib/swagger-ui/swagger-ui-bundle.js"></script>
   <script nonce="{nonce}">
     document.getElementById("load").addEventListener("click", async () => {
       const key = document.getElementById("key").value.trim();

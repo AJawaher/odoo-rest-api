@@ -43,7 +43,12 @@
                             <field name="model_id" options="{'no_create': True}"/>
                             <field name="url" placeholder="https://example.com/odoo-webhook" widget="url"/>
                             <field name="user_id" widget="many2one_avatar_user"/>
-                            <field name="secret" password="True"/>
+                            <label for="secret"/>
+                            <div class="d-flex gap-2 align-items-center">
+                                <field name="secret" password="True" nolabel="1"/>
+                                <field name="secret" widget="CopyClipboardButton" string="Copy" nolabel="1"
+                                       invisible="not secret"/>
+                            </div>
                             <field name="active" invisible="1"/>
                         </group>
                         <group string="Send on">

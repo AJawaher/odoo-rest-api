@@ -40,7 +40,8 @@ and signed webhooks notify other systems when records change.
 - Keys are stored only as an HMAC-SHA256 hash and shown once, at creation. They can be regenerated (rotated) or revoked.
 - Every call runs as the client's **Run As** user, so Odoo access rights and record rules always apply.
 - Nobody can give an integration more rights than they have themselves. The superuser and archived users are refused.
-- Per-client rate limit (**Requests per Minute**) and IP allow list (addresses or networks).
+- Per-client rate limit (**Requests per Minute**) and IP allow list (addresses or networks). Calls refused by the limit
+  itself (429) don't count, so a client retrying after a 429 isn't kept blocked; other failed calls do count.
 
 **Operations**
 - A **Request Log** of every call (client, method, path, status, error code, duration, IP), with list and graph views.
@@ -49,8 +50,8 @@ and signed webhooks notify other systems when records change.
 
 **Documentation**
 - An OpenAPI 3.1 specification generated for each client, from its own endpoints and fields (`/api/v1/openapi.json`).
-- An interactive Swagger UI page at `/api/v1/docs`. Swagger UI is pinned to one version and loaded with Subresource
-  Integrity, and the page sends a strict Content Security Policy.
+- An interactive Swagger UI page at `/api/v1/docs`. Swagger UI (5.36.0) is bundled in the module, so the page works
+  offline and loads nothing from a third-party server, and it sends a strict Content Security Policy.
 
 **Signed webhooks**, built on Odoo automation rules (`base_automation`)
 - Events on create, update and delete. Updates of an event that hasn't been sent yet are merged into it.
@@ -126,8 +127,6 @@ The whole interface is translated into French and Arabic.
 - Odoo 19.0, Community or Enterprise.
 - Dependency: `base_automation` (Community, installed automatically).
 - No extra Python package: the module uses `requests`, which Odoo already requires.
-- The documentation page loads Swagger UI from `unpkg.com`: the browser that opens it needs internet access. The API
-  itself doesn't.
 
 **Steps**
 1. Copy the `rest_api_connector` folder into a directory of your addons path (or add this repository's root to it).
@@ -377,8 +376,8 @@ def odoo_hook():
   at most 20 times per minute and per address, so anonymous traffic can't fill the log.
 - **Errors don't leak internals.** Unexpected errors return a generic `500`. The traceback goes to the server log only.
 - **Documentation page.** It is public but holds no data: it loads the specification of the client whose key is pasted.
-  Swagger UI is pinned (5.36.0) with Subresource Integrity hashes, and the page sends a nonce-based Content Security Policy
-  (`connect-src 'self'`, `frame-ancestors 'none'`) and `Referrer-Policy: no-referrer`.
+  Swagger UI 5.36.0 is bundled in `static/lib/swagger-ui` (Apache-2.0), and the page sends a nonce-based Content Security
+  Policy (`script-src 'self'`, `connect-src 'self'`, `frame-ancestors 'none'`) and `Referrer-Policy: no-referrer`.
 - **Webhooks and SSRF.** Target URLs pointing to private, loopback, link-local or other non-global addresses (or
   `localhost`, `.local`, `.internal`) are refused when saved. The host name is resolved again at each delivery, so a name
   that later points to an internal address is blocked too. Redirects are not followed, and only the response status code is
@@ -432,7 +431,7 @@ All routes use `auth="none"` and authenticate with the API key, except the publi
 
 ## Tests
 
-The module has 132 tests (`rest_api_connector/tests/`, 99% line coverage): authentication and key rotation, field,
+The module has 135 tests (`rest_api_connector/tests/`, 99% line coverage): authentication and key rotation, field,
 domain and order whitelists, base filter, pagination, access rights and record rules, delegation limits, rate limit,
 IP allow list, OpenAPI output, webhook queueing and coalescing, signatures, retries and backoff timing, SSRF
 protection, Read As rights, and regressions. Outgoing HTTP calls and DNS lookups are mocked.

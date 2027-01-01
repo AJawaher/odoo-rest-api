@@ -12,10 +12,10 @@ from .common import RestApiHttpCommon
 class TestApiAccess(RestApiHttpCommon):
     """Keys, IP allow list and rate limiting, seen from the HTTP side."""
 
-    def _add_logs(self, count, client=None, ip="127.0.0.1", minutes_ago=0):
+    def _add_logs(self, count, client=None, ip="127.0.0.1", minutes_ago=0, status=200):
         logs = self.env["rest.api.log"].create([{
             "client_id": client.id if client else False, "method": "GET", "path": "/api/v1/ping",
-            "status": 200, "ip_address": ip,
+            "status": status, "ip_address": ip,
         } for _index in range(count)])
         if minutes_ago:
             self.env.flush_all()
@@ -53,6 +53,21 @@ class TestApiAccess(RestApiHttpCommon):
         self.assertIn("1 requests per minute", payload["error"]["message"])
         self.assertEqual(self._logs()[0].error_code, "rate_limited")
         self.assertEqual(self._call("GET", "partners")[0], 429, "the limit covers every route")
+
+    def test_rate_limited_calls_do_not_count(self):
+        """A client retrying right after a 429 is not kept blocked by its own retries."""
+        self.client.rate_limit = 2
+        self._add_logs(5, client=self.client, status=429)
+        self.assertEqual(self._call("GET", "ping")[0], 200)
+        self.assertEqual(self._call("GET", "ping")[0], 200)
+        self.assertEqual(self._call("GET", "ping")[0], 429)
+
+    def test_failed_calls_still_count(self):
+        """Errors other than 429 count, so a flood of bad requests is limited too."""
+        self.client.rate_limit = 2
+        self.assertEqual(self._call("GET", "no-such-route")[0], 404)
+        self.assertEqual(self._call("GET", "ping")[0], 200)
+        self.assertEqual(self._call("GET", "ping")[0], 429)
 
     def test_zero_rate_limit_means_unlimited(self):
         self._add_logs(200, client=self.client)

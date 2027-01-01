@@ -49,7 +49,15 @@ class TestOpenApi(RestApiHttpCommon):
         self.tags.write({"allow_read": True, "allow_create": True, "allow_write": True, "allow_unlink": True})
         paths = self._spec()["paths"]
         self.assertEqual(set(paths["/api/v1/partner-tags"]), {"get", "post"})
-        self.assertEqual(set(paths["/api/v1/partner-tags/{id}"]), {"get", "patch", "delete"})
+        self.assertEqual(set(paths["/api/v1/partner-tags/{id}"]), {"get", "patch", "put", "delete"})
+        put = paths["/api/v1/partner-tags/{id}"]["put"]
+        self.assertEqual(put["requestBody"], paths["/api/v1/partner-tags/{id}"]["patch"]["requestBody"])
+
+    def test_read_only_endpoints_have_no_input_schema(self):
+        self.tags.write({"allow_read": True, "allow_create": False, "allow_write": False, "allow_unlink": False})
+        schemas = self._spec()["components"]["schemas"]
+        self.assertIn("PartnerTags", schemas)
+        self.assertNotIn("PartnerTagsInput", schemas)
 
     def test_inactive_and_foreign_endpoints_are_not_documented(self):
         foreign = self.env["rest.api.endpoint"].create({
@@ -83,6 +91,7 @@ class TestOpenApi(RestApiHttpCommon):
                          .field_description)
 
     def test_input_schemas_list_writable_and_required_fields(self):
+        self.tags.allow_create = True  # an input schema exists only when the endpoint accepts writes
         schemas = self._spec()["components"]["schemas"]
         self.assertEqual(set(schemas["PartnersInput"]["properties"]), {"name", "email", "is_company"})
         self.assertNotIn("required", schemas["PartnersInput"], "no ORM-required writable field on partners")
