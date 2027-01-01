@@ -1,0 +1,72 @@
+<section style="padding:32px 16px;text-align:center">
+  <h2 style="color:#00747F;font-size:34px;font-weight:700;margin-bottom:12px">REST API Connector</h2>
+  <p style="font-size:19px;color:#444;max-width:760px;margin:0 auto">A secure JSON REST API for Odoo: choose the models, fields and operations to publish, without code.</p>
+  <p style="margin-top:16px;color:#666">Odoo 19 &middot; Automation Rules (base_automation), Community and Enterprise &middot; English, French, Arabic</p>
+</section>
+
+<section style="padding:8px 16px 24px">
+  <div class="container">
+    <div class="row">
+        <div class="col-md-6" style="padding:12px 16px">
+          <h4 style="color:#00747F;font-weight:600;margin:0 0 6px">Endpoints without code</h4>
+          <p style="margin:0;color:#444">Publish any model with a field whitelist, a base filter, allowed operations, and writable fields. Search, read, create, update and delete.</p>
+        </div>
+        <div class="col-md-6" style="padding:12px 16px">
+          <h4 style="color:#00747F;font-weight:600;margin:0 0 6px">Secure API keys</h4>
+          <p style="margin:0;color:#444">Keys are shown once and stored only as a hash. Rotation and revocation. Every call runs as a dedicated user, so access rights always apply.</p>
+        </div>
+        <div class="col-md-6" style="padding:12px 16px">
+          <h4 style="color:#00747F;font-weight:600;margin:0 0 6px">Abuse limits</h4>
+          <p style="margin:0;color:#444">Rate limit per client, IP allow list, page size cap. Errors never leak internals.</p>
+        </div>
+        <div class="col-md-6" style="padding:12px 16px">
+          <h4 style="color:#00747F;font-weight:600;margin:0 0 6px">OpenAPI and Swagger</h4>
+          <p style="margin:0;color:#444">An OpenAPI 3.1 specification generated per client, and an interactive Swagger page bundled in the module (works offline).</p>
+        </div>
+        <div class="col-md-6" style="padding:12px 16px">
+          <h4 style="color:#00747F;font-weight:600;margin:0 0 6px">Signed webhooks</h4>
+          <p style="margin:0;color:#444">Send created, updated and deleted records to another system, signed with HMAC-SHA256, with retries and SSRF protection.</p>
+        </div>
+        <div class="col-md-6" style="padding:12px 16px">
+          <h4 style="color:#00747F;font-weight:600;margin:0 0 6px">Request log</h4>
+          <p style="margin:0;color:#444">Every call logged with status, error code, duration and IP address, with list and graph views.</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:8px 16px 24px;background:#f7f7f9">
+  <div class="container">
+    <div style="margin:28px 0;text-align:center">
+      <p style="font-size:17px;color:#333;margin-bottom:10px">An API client: run-as user, allowed endpoints, rate limit and IP allow list</p>
+      <img src="screenshots/01-client-form.png" alt="An API client: run-as user, allowed endpoints, rate limit and IP allow list" style="max-width:100%;border:1px solid #ddd;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)"/>
+    </div>
+    <div style="margin:28px 0;text-align:center">
+      <p style="font-size:17px;color:#333;margin-bottom:10px">An endpoint: exposed fields, base filter and allowed operations</p>
+      <img src="screenshots/03-endpoint-form.png" alt="An endpoint: exposed fields, base filter and allowed operations" style="max-width:100%;border:1px solid #ddd;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)"/>
+    </div>
+    <div style="margin:28px 0;text-align:center">
+      <p style="font-size:17px;color:#333;margin-bottom:10px">Interactive documentation for the client's own endpoints</p>
+      <img src="screenshots/06-swagger-docs.png" alt="Interactive documentation for the client's own endpoints" style="max-width:100%;border:1px solid #ddd;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)"/>
+    </div>
+    <div style="margin:28px 0;text-align:center">
+      <p style="font-size:17px;color:#333;margin-bottom:10px">A signed webhook with its events and fields</p>
+      <img src="screenshots/07-webhook-form.png" alt="A signed webhook with its events and fields" style="max-width:100%;border:1px solid #ddd;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)"/>
+    </div>
+    <div style="margin:28px 0;text-align:center">
+      <p style="font-size:17px;color:#333;margin-bottom:10px">The request log, grouped by status</p>
+      <img src="screenshots/05-request-log-graph.png" alt="The request log, grouped by status" style="max-width:100%;border:1px solid #ddd;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)"/>
+    </div>
+  </div>
+</section>
+
+<section style="padding:24px 16px;text-align:center">
+  <h3 style="color:#00747F;font-weight:600">Quality</h3>
+  <p style="color:#444;max-width:760px;margin:0 auto">137 automated tests (99% line coverage), run in GitHub Actions on every push. Source code, training videos and a user guide (PDF) are on GitHub.</p>
+  <p style="margin-top:14px"><a href="https://github.com/AJawaher/odoo-rest-api" style="color:#00747F;font-weight:600">https://github.com/AJawaher/odoo-rest-api</a></p>
+</section>
+
+<section style="padding:16px;text-align:center;color:#666">
+  <p>Author: Jawaher Amara, Senior Odoo Developer (<a href="https://github.com/AJawaher" style="color:#00747F">github.com/AJawaher</a>). Questions and bug reports: open an issue on the GitHub repository.</p>
+  <p>License: LGPL-3</p>
+</section>

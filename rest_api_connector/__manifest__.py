@@ -19,6 +19,7 @@ Expose selected Odoo models to external systems through a clean, versioned REST 
     "author": "Jawaher Amara",
     "website": "https://github.com/AJawaher/odoo-rest-api",
     "license": "LGPL-3",
+    "images": ["static/description/banner.png"],
     "depends": ["base_automation"],
     "data": [
         "security/rest_api_security.xml",
