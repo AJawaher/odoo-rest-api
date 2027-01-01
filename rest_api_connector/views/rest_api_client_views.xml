@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rest_api_client_view_list" model="ir.ui.view">
+        <field name="name">rest.api.client.list</field>
+        <field name="model">rest.api.client</field>
+        <field name="arch" type="xml">
+            <list string="API Clients">
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="endpoint_ids" widget="many2many_tags"/>
+                <field name="key_prefix" string="Key"/>
+                <field name="rate_limit"/>
+                <field name="request_count_24h"/>
+                <field name="last_request"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rest_api_client_view_form" model="ir.ui.view">
+        <field name="name">rest.api.client.form</field>
+        <field name="model">rest.api.client</field>
+        <field name="arch" type="xml">
+            <form string="API Client">
+                <header>
+                    <button name="action_generate_key" type="object" string="Generate API Key" class="btn-primary"
+                            invisible="key_prefix"/>
+                    <button name="action_generate_key" type="object" string="Regenerate Key" invisible="not key_prefix"
+                            confirm="The current key will stop working immediately. Continue?"/>
+                    <button name="action_revoke_key" type="object" string="Revoke Key" invisible="not key_prefix"
+                            confirm="Revoke this key? The client will no longer be able to call the API."/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="request_count_24h" widget="statinfo" string="Requests (24h)"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Web shop"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="endpoint_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <label for="key_prefix" string="API Key"/>
+                            <div>
+                                <span invisible="not key_prefix"><field name="key_prefix" class="d-inline"/>…</span>
+                                <span invisible="key_prefix" class="text-muted">No key yet</span>
+                            </div>
+                            <field name="key_created" invisible="not key_prefix"/>
+                            <field name="rate_limit"/>
+                            <field name="allowed_ips" placeholder="Any address"/>
+                            <field name="last_request"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Every call runs as <b>Run As</b>, with that user's access rights and record rules.
+                        Interactive documentation: <a href="/api/v1/docs" target="_blank" dir="ltr">/api/v1/docs</a>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rest_api_client" model="ir.actions.act_window">
+        <field name="name">API Clients</field>
+        <field name="res_model">rest.api.client</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first API client</p>
+            <p>A client is an external system with its own API key, allowed endpoints and rate limit.</p>
+        </field>
+    </record>
+
+    <record id="action_rest_api_docs" model="ir.actions.act_url">
+        <field name="name">API Documentation</field>
+        <field name="url">/api/v1/docs</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

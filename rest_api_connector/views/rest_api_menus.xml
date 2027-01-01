@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_rest_api_root" name="REST API" sequence="95" groups="group_rest_api_manager"
+              web_icon="rest_api_connector,static/description/icon.png"/>
+    <menuitem id="menu_rest_api_clients" name="Clients" parent="menu_rest_api_root"
+              action="action_rest_api_client" sequence="10"/>
+    <menuitem id="menu_rest_api_endpoints" name="Endpoints" parent="menu_rest_api_root"
+              action="action_rest_api_endpoint" sequence="20"/>
+    <menuitem id="menu_rest_api_webhooks_root" name="Webhooks" parent="menu_rest_api_root" sequence="30"/>
+    <menuitem id="menu_rest_api_webhooks" name="Webhooks" parent="menu_rest_api_webhooks_root"
+              action="action_rest_api_webhook" sequence="10"/>
+    <menuitem id="menu_rest_api_deliveries" name="Deliveries" parent="menu_rest_api_webhooks_root"
+              action="action_rest_api_webhook_event" sequence="20"/>
+    <menuitem id="menu_rest_api_logs" name="Request Log" parent="menu_rest_api_root"
+              action="action_rest_api_log" sequence="40"/>
+    <menuitem id="menu_rest_api_docs" name="Documentation" parent="menu_rest_api_root"
+              action="action_rest_api_docs" sequence="50"/>
+</odoo>

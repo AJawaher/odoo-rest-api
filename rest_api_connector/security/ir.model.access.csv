@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_endpoint_manager,rest.api.endpoint manager,model_rest_api_endpoint,group_rest_api_manager,1,1,1,1
+access_client_manager,rest.api.client manager,model_rest_api_client,group_rest_api_manager,1,1,1,1
+access_log_manager,rest.api.log manager,model_rest_api_log,group_rest_api_manager,1,0,0,1
+access_webhook_manager,rest.api.webhook manager,model_rest_api_webhook,group_rest_api_manager,1,1,1,1
+access_webhook_event_manager,rest.api.webhook.event manager,model_rest_api_webhook_event,group_rest_api_manager,1,1,0,1
+access_key_wizard_manager,rest.api.key.wizard manager,model_rest_api_key_wizard,group_rest_api_manager,1,1,1,1

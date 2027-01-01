@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rest_api_key_wizard_view_form" model="ir.ui.view">
+        <field name="name">rest.api.key.wizard.form</field>
+        <field name="model">rest.api.key.wizard</field>
+        <field name="arch" type="xml">
+            <form string="New API key">
+                <div class="alert alert-warning" role="alert">
+                    Copy this key now and store it in the external system. It will <b>not</b> be shown again:
+                    only a hash is kept in Odoo.
+                </div>
+                <group>
+                    <field name="client_id"/>
+                    <field name="key" widget="CopyClipboardChar"/>
+                </group>
+                <p class="text-muted">
+                    Send it in the <code dir="ltr">Authorization: Bearer &lt;key&gt;</code> header of each request.
+                </p>
+                <footer>
+                    <button string="Done" name="action_done" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

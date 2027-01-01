@@ -1,0 +1,1070 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rest_api_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 19:17+0000\n"
+"PO-Revision-Date: 2026-12-31 19:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_client.py:0
+msgid ""
+"%(user)s has access rights that you don't have (%(groups)s): you can only "
+"choose a user with the same or fewer rights."
+msgstr ""
+"يملك %(user)s صلاحيات وصول لا تملكها (%(groups)s): لا يمكنك اختيار إلا "
+"مستخدم بالصلاحيات نفسها أو بصلاحيات أقل."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "%s expects a list of ids."
+msgstr "يتطلب الحقل %s قائمة معرّفات."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "%s expects an id or null."
+msgstr "يتطلب الحقل %s معرّفًا أو null."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_client.py:0
+msgid "%s must be an active internal user."
+msgstr "يجب أن يكون %s مستخدمًا داخليًا نشطًا."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_client.py:0
+msgid "'%s' is not a valid IP address or network."
+msgstr "\"%s\" ليس عنوان IP أو شبكة صالحة."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid ""
+"'%s' is not a valid route: use 2 to 64 lowercase letters, digits, - or _, "
+"starting with a letter (ping, docs and openapi.json are reserved)."
+msgstr ""
+"\"%s\" ليس مسارًا صالحًا: استخدم من 2 إلى 64 حرفًا لاتينيًا صغيرًا أو رقمًا "
+"أو - أو _، على أن يبدأ بحرف (ping و docs و openapi.json محجوزة)."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "/api/v1/docs"
+msgstr "/api/v1/docs"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_client__rate_limit
+msgid "0 means no limit."
+msgstr "القيمة 0 تعني عدم وجود حد."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+msgid "<span class=\"text-muted fs-5 me-1\">/api/v1/</span>"
+msgstr "<span class=\"text-muted fs-5 me-1\">/api/v1/</span>"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "<span invisible=\"key_prefix\" class=\"text-muted\">No key yet</span>"
+msgstr "<span invisible=\"key_prefix\" class=\"text-muted\">لا يوجد مفتاح بعد</span>"
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_client
+msgid ""
+"A client is an external system with its own API key, allowed endpoints and "
+"rate limit."
+msgstr ""
+"العميل هو نظام خارجي له مفتاح API خاص به ونقاط نهاية مسموح بها وحدّ لمعدل "
+"الطلبات."
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_webhook
+msgid ""
+"A webhook sends a signed JSON message to a URL on create, update or delete."
+msgstr ""
+"يرسل Webhook رسالة JSON موقّعة إلى رابط URL عند الإنشاء أو التحديث أو الحذف."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "API Client"
+msgstr "عميل API"
+
+#. module: rest_api_connector
+#: model:ir.actions.act_window,name:rest_api_connector.action_rest_api_client
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_list
+msgid "API Clients"
+msgstr "عملاء API"
+
+#. module: rest_api_connector
+#: model:ir.actions.act_url,name:rest_api_connector.action_rest_api_docs
+msgid "API Documentation"
+msgstr "توثيق API"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "API Key"
+msgstr "مفتاح API"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__active
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__active
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: rest_api_connector
+#: model:res.groups,name:rest_api_connector.group_rest_api_manager
+msgid "Administrator"
+msgstr "المدير"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__endpoint_ids
+msgid "Allowed Endpoints"
+msgstr "نقاط النهاية المسموح بها"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__allowed_ips
+msgid "Allowed IP Addresses"
+msgstr "عناوين IP المسموح بها"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+msgid "Allowed operations"
+msgstr "العمليات المسموح بها"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_endpoint__domain
+msgid "Always applied: records outside this filter don't exist for the API."
+msgstr ""
+"يُطبَّق دائمًا: السجلات خارج عامل التصفية هذا غير موجودة بالنسبة إلى API."
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_endpoint
+msgid ""
+"An endpoint publishes one model at /api/v1/&lt;route&gt;, with the fields "
+"and operations you choose."
+msgstr ""
+"تنشر نقطة النهاية نموذجًا واحدًا على /api/v1/&lt;route&gt;، مع الحقول "
+"والعمليات التي تختارها."
+
+#. module: rest_api_connector
+#: model:ir.model.constraint,message:rest_api_connector.constraint_rest_api_endpoint_unique_name
+msgid "Another endpoint already uses this route."
+msgstr "هناك نقطة نهاية أخرى تستخدم هذا المسار بالفعل."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "Any address"
+msgstr "أي عنوان"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__attempts
+msgid "Attempts"
+msgstr "المحاولات"
+
+#. module: rest_api_connector
+#: model:ir.model,name:rest_api_connector.model_base_automation
+msgid "Automation Rule"
+msgstr "قاعدة الأتمتة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__automation_ids
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "Automation Rules"
+msgstr "قواعد الأتمتة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__domain
+msgid "Base Filter"
+msgstr "عامل التصفية الأساسي"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_webhook.py:0
+msgid "Blocked: the URL resolves to an internal address."
+msgstr "محظور: يشير رابط URL إلى عنوان داخلي."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__client_id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__client_id
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_search
+msgid "Client"
+msgstr "العميل"
+
+#. module: rest_api_connector
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_clients
+msgid "Clients"
+msgstr "العملاء"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_client__allowed_ips
+msgid ""
+"Comma-separated IP addresses or networks (e.g. 203.0.113.7, 10.0.0.0/8). "
+"Empty: any address."
+msgstr ""
+"عناوين IP أو شبكات مفصولة بفواصل لاتينية (مثال: 203.0.113.7, 10.0.0.0/8). "
+"فارغ: أي عنوان."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_key_wizard_view_form
+msgid ""
+"Copy this key now and store it in the external system. It will <b>not</b> be shown again:\n"
+"                    only a hash is kept in Odoo."
+msgstr ""
+"انسخ هذا المفتاح الآن واحفظه في النظام الخارجي. <b>لن</b> يُعرض مرة أخرى: لا"
+" يُحتفظ في أودو إلا بقيمة التجزئة."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__allow_create
+msgid "Create"
+msgstr "إنشاء"
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_client
+msgid "Create your first API client"
+msgstr "أنشئ أول عميل API لك"
+
+#. module: rest_api_connector
+#: model:ir.model.fields.selection,name:rest_api_connector.selection__rest_api_webhook_event__event__create
+msgid "Created"
+msgstr "تم الإنشاء"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__create_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__create_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__create_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__create_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__create_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__create_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__create_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__create_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__create_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__create_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Creating records is not allowed on /%s."
+msgstr "إنشاء السجلات غير مسموح به على /%s."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_list
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__allow_unlink
+msgid "Delete"
+msgstr "حذف"
+
+#. module: rest_api_connector
+#: model:ir.model.fields.selection,name:rest_api_connector.selection__rest_api_webhook_event__event__unlink
+msgid "Deleted"
+msgstr "تم الحذف"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Deleting records is not allowed on /%s."
+msgstr "حذف السجلات غير مسموح به على /%s."
+
+#. module: rest_api_connector
+#: model:ir.model.fields.selection,name:rest_api_connector.selection__rest_api_webhook_event__state__done
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_search
+msgid "Delivered"
+msgstr "تم التوصيل"
+
+#. module: rest_api_connector
+#: model:ir.actions.act_window,name:rest_api_connector.action_rest_api_webhook_event
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__event_ids
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_deliveries
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_list
+msgid "Deliveries"
+msgstr "عمليات الإرسال"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_form
+msgid "Delivery"
+msgstr "عملية الإرسال"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__uuid
+msgid "Delivery ID"
+msgstr "معرّف عملية الإرسال"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_base_automation__display_name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__display_name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__display_name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__display_name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__display_name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__display_name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: rest_api_connector
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_docs
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+msgid "Documentation"
+msgstr "التوثيق"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_key_wizard_view_form
+msgid "Done"
+msgstr "تم"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__duration_ms
+msgid "Duration (ms)"
+msgstr "المدة (ms)"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Each condition must be [field, operator, value]."
+msgstr "يجب أن يكون كل شرط بالشكل [الحقل، المعامل، القيمة]."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid ""
+"Each delivery is a JSON POST signed with HMAC-SHA256: verify the\n"
+"                        <code>X-Webhook-Signature</code> header (<code>sha256=&lt;hex&gt;</code>) with the secret.\n"
+"                        Failed deliveries are retried after 1, 5, 15, 60 and 240 minutes."
+msgstr ""
+"كل عملية إرسال هي طلب POST بتنسيق JSON موقّع باستخدام HMAC-SHA256: تحقق من "
+"الترويسة <code>X-Webhook-Signature</code> (<code>sha256=&lt;hex&gt;</code>) "
+"باستخدام السر. تُعاد محاولة عمليات الإرسال الفاشلة بعد 1 و5 و15 و60 و240 "
+"دقيقة."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+msgid "Endpoint"
+msgstr "نقطة النهاية"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Endpoint '%(name)s': the base filter is not valid: %(error)s"
+msgstr "نقطة النهاية \"%(name)s\": عامل التصفية الأساسي غير صالح: %(error)s"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Endpoint '%s': expose at least one field."
+msgstr "نقطة النهاية \"%s\": أتِح حقلًا واحدًا على الأقل."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Endpoint '%s': exposed fields must be simple fields of the model."
+msgstr "نقطة النهاية \"%s\": يجب أن تكون الحقول المتاحة حقولًا بسيطة من النموذج."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Endpoint '%s': writable fields must also be exposed."
+msgstr "نقطة النهاية \"%s\": يجب أن تكون الحقول القابلة للكتابة متاحة أيضًا."
+
+#. module: rest_api_connector
+#: model:ir.actions.act_window,name:rest_api_connector.action_rest_api_endpoint
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_endpoints
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_list
+msgid "Endpoints"
+msgstr "نقاط النهاية"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__error_code
+msgid "Error Code"
+msgstr "رمز الخطأ"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_search
+msgid "Errors"
+msgstr "الأخطاء"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__event
+msgid "Event"
+msgstr "الحدث"
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_log
+msgid ""
+"Every API call is logged here, and kept 30 days (system parameter "
+"rest_api_connector.log_retention_days)."
+msgstr ""
+"يُسجَّل هنا كل استدعاء لـ API ويُحتفظ به لمدة 30 يومًا (معيار النظام "
+"rest_api_connector.log_retention_days)."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_client__user_id
+msgid ""
+"Every API call runs with this user's access rights and record rules. Use a "
+"dedicated user with only the rights the integration needs."
+msgstr ""
+"يُنفَّذ كل استدعاء لـ API بصلاحيات الوصول وقواعد السجلات الخاصة بهذا "
+"المستخدم. استخدم مستخدمًا مخصصًا لا يملك إلا الصلاحيات التي يحتاجها الربط."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid ""
+"Every call runs as <b>Run As</b>, with that user's access rights and record rules.\n"
+"                        Interactive documentation:"
+msgstr ""
+"يُنفَّذ كل استدعاء باسم المستخدم المحدد في <b>التنفيذ باسم</b>، بصلاحيات "
+"الوصول وقواعد السجلات الخاصة به. التوثيق التفاعلي:"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+msgid "Explain what this endpoint is for. Shown in the API documentation."
+msgstr "اشرح الغرض من نقطة النهاية هذه. يظهر في توثيق API."
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_endpoint
+msgid "Expose your first model"
+msgstr "أتِح أول نموذج لك"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__field_ids
+msgid "Exposed Fields"
+msgstr "الحقول المتاحة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields.selection,name:rest_api_connector.selection__rest_api_webhook_event__state__failed
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_search
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "Failed"
+msgstr "فشل"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__failed_count
+msgid "Failed Deliveries"
+msgstr "عمليات الإرسال الفاشلة"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+msgid "Fields"
+msgstr "الحقول"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__field_ids
+msgid "Fields Sent"
+msgstr "الحقول المُرسَلة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_endpoint__field_ids
+msgid ""
+"Fields returned by the API and usable in filters and sorting. The id is "
+"always returned."
+msgstr ""
+"الحقول التي تُرجعها API ويمكن استخدامها في التصفية والفرز. يُرجَع الحقل id "
+"دائمًا."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_endpoint__writable_field_ids
+msgid "Fields the API may set on create and update. Must be exposed fields."
+msgstr ""
+"الحقول التي يمكن لـ API تعيينها عند الإنشاء والتحديث. يجب أن تكون من الحقول "
+"المتاحة."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Filtering on %r is not allowed."
+msgstr "التصفية على %r غير مسموح بها."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Filtering on related paths (%r) is not allowed."
+msgstr "التصفية على المسارات المرتبطة (%r) غير مسموح بها."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_client__key_prefix
+msgid "First characters of the API key, to recognise it."
+msgstr "الأحرف الأولى من مفتاح API، للتعرّف عليه."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "Generate API Key"
+msgstr "إنشاء مفتاح API"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_base_automation__id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__ip_address
+msgid "IP Address"
+msgstr "عنوان IP"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_client.py:0
+msgid "Integrations cannot run as the superuser."
+msgstr "لا يمكن تنفيذ عمليات الربط باسم المستخدم الخارق."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Invalid sort expression %r."
+msgstr "تعبير الفرز %r غير صالح."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__key
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_list
+msgid "Key"
+msgstr "المفتاح"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__key_created
+msgid "Key Created"
+msgstr "تاريخ إنشاء المفتاح"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__key_hash
+msgid "Key Hash"
+msgstr "تجزئة المفتاح"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__key_prefix
+msgid "Key Prefix"
+msgstr "بادئة المفتاح"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_search
+msgid "Last 24 hours"
+msgstr "آخر 24 ساعة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__last_error
+msgid "Last Error"
+msgstr "الخطأ الأخير"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__last_request
+msgid "Last Request"
+msgstr "آخر طلب"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__write_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__write_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__write_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__write_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__write_uid
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__write_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__write_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_key_wizard__write_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__write_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__write_date
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_form
+msgid "Last error"
+msgstr "الخطأ الأخير"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__max_limit
+msgid "Maximum Page Size"
+msgstr "الحد الأقصى لحجم الصفحة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__method
+msgid "Method"
+msgstr "الطريقة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__model_id
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__model_id
+msgid "Model"
+msgstr "النموذج"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__model_name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__model_name
+msgid "Model Name"
+msgstr "اسم النموذج"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__name
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_client.py:0
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_key_wizard_view_form
+msgid "New API key"
+msgstr "مفتاح API جديد"
+
+#. module: rest_api_connector
+#: model:ir.model,name:rest_api_connector.model_rest_api_key_wizard
+msgid "New REST API Key"
+msgstr "مفتاح REST API جديد"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__next_attempt
+msgid "Next Attempt"
+msgstr "المحاولة التالية"
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_log
+msgid "No API request yet"
+msgstr "لا توجد طلبات API بعد"
+
+#. module: rest_api_connector
+#: model_terms:ir.actions.act_window,help:rest_api_connector.action_rest_api_webhook
+msgid "Notify an external system when records change"
+msgstr "أرسل إشعارًا إلى نظام خارجي عند تغيّر السجلات"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__on_create
+msgid "On Create"
+msgstr "عند الإنشاء"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__on_unlink
+msgid "On Delete"
+msgstr "عند الحذف"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__on_write
+msgid "On Update"
+msgstr "عند التحديث"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__path
+msgid "Path"
+msgstr "المسار"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__payload
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_form
+msgid "Payload"
+msgstr "الحمولة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields.selection,name:rest_api_connector.selection__rest_api_webhook_event__state__pending
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_search
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__pending_count
+msgid "Pending Deliveries"
+msgstr "عمليات الإرسال قيد الانتظار"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_list
+msgid "Queued On"
+msgstr "تاريخ الإضافة"
+
+#. module: rest_api_connector
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_root
+#: model:res.groups.privilege,name:rest_api_connector.res_groups_privilege_rest_api
+msgid "REST API"
+msgstr "REST API"
+
+#. module: rest_api_connector
+#: model:ir.model,name:rest_api_connector.model_rest_api_client
+msgid "REST API Client"
+msgstr "عميل REST API"
+
+#. module: rest_api_connector
+#: model:ir.model,name:rest_api_connector.model_rest_api_endpoint
+msgid "REST API Endpoint"
+msgstr "نقطة نهاية REST API"
+
+#. module: rest_api_connector
+#: model:ir.model,name:rest_api_connector.model_rest_api_log
+msgid "REST API Request Log"
+msgstr "سجل طلبات REST API"
+
+#. module: rest_api_connector
+#: model:ir.model,name:rest_api_connector.model_rest_api_webhook
+msgid "REST API Webhook"
+msgstr "Webhook لـ REST API"
+
+#. module: rest_api_connector
+#: model:ir.model,name:rest_api_connector.model_rest_api_webhook_event
+msgid "REST API Webhook Delivery"
+msgstr "عملية إرسال Webhook لـ REST API"
+
+#. module: rest_api_connector
+#: model:ir.actions.server,name:rest_api_connector.ir_cron_deliver_webhooks_ir_actions_server
+msgid "REST API: deliver webhooks"
+msgstr "REST API: إرسال Webhooks"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_search
+msgid "Rate limited"
+msgstr "تم تجاوز حد معدل الطلبات"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__allow_read
+msgid "Read"
+msgstr "قراءة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__user_id
+msgid "Read As"
+msgstr "القراءة باسم"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Reading is not allowed on /%s."
+msgstr "القراءة غير مسموح بها على /%s."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__res_id
+msgid "Record ID"
+msgstr "معرف السجل"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_search
+msgid "Refused (401/403)"
+msgstr "مرفوضة (401/403)"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "Regenerate Key"
+msgstr "إعادة إنشاء المفتاح"
+
+#. module: rest_api_connector
+#: model:ir.actions.act_window,name:rest_api_connector.action_rest_api_log
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_logs
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_list
+msgid "Request Log"
+msgstr "سجل الطلبات"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__log_ids
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_graph
+msgid "Requests"
+msgstr "الطلبات"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__request_count_24h
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "Requests (24h)"
+msgstr "الطلبات (24 ساعة)"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__rate_limit
+msgid "Requests per Minute"
+msgstr "الطلبات في الدقيقة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__response_status
+msgid "Response Status"
+msgstr "حالة الاستجابة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_base_automation__rest_api_webhook_id
+msgid "Rest Api Webhook"
+msgstr "Webhook لـ REST API"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_form
+msgid "Retry Now"
+msgstr "إعادة المحاولة الآن"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "Revoke Key"
+msgstr "إبطال المفتاح"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "Revoke this key? The client will no longer be able to call the API."
+msgstr "إبطال هذا المفتاح؟ لن يتمكن العميل من استدعاء API بعد الآن."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__name
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_list
+msgid "Route"
+msgstr "المسار"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_client__user_id
+msgid "Run As"
+msgstr "التنفيذ باسم"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__secret
+msgid "Secret"
+msgstr "سر"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_key_wizard_view_form
+msgid ""
+"Send it in the <code dir=\"ltr\">Authorization: Bearer &lt;key&gt;</code> "
+"header of each request."
+msgstr ""
+"أرسله في الترويسة <code dir=\"ltr\">Authorization: Bearer &lt;key&gt;</code>"
+" مع كل طلب."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "Send on"
+msgstr "الإرسال عند"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_endpoint__description
+msgid "Shown in the API documentation."
+msgstr "يظهر في توثيق API."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_log__status
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__state
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_log_view_search
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook__url
+msgid "Target URL"
+msgstr "رابط URL المستهدف"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "The body must be a non-empty JSON object."
+msgstr "يجب أن يكون متن الطلب كائن JSON غير فارغ."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "The current key will stop working immediately. Continue?"
+msgstr "سيتوقف المفتاح الحالي عن العمل فورًا. هل تريد المتابعة؟"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "The domain must be a JSON list."
+msgstr "يجب أن يكون النطاق قائمة JSON."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_client__name
+msgid "The external system, for example 'Web shop' or 'Mobile app'."
+msgstr "النظام الخارجي، مثل \"المتجر الإلكتروني\" أو \"تطبيق الجوال\"."
+
+#. module: rest_api_connector
+#: model:ir.model.constraint,message:rest_api_connector.constraint_rest_api_endpoint_positive_limit
+msgid "The maximum page size must be positive."
+msgstr "يجب أن يكون الحد الأقصى لحجم الصفحة موجبًا."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_webhook__user_id
+msgid ""
+"The payload is read with this user's access rights: a field or record this "
+"user can't read is not sent."
+msgstr ""
+"تُقرأ الحمولة بصلاحيات الوصول الخاصة بهذا المستخدم: لا يُرسَل أي حقل أو سجل "
+"لا يستطيع هذا المستخدم قراءته."
+
+#. module: rest_api_connector
+#: model:ir.model.constraint,message:rest_api_connector.constraint_rest_api_client_positive_rate
+msgid "The rate limit can't be negative."
+msgstr "لا يمكن أن يكون حد معدل الطلبات سالبًا."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_webhook.py:0
+msgid "The webhook URL must start with https:// (or http:// for tests)."
+msgstr ""
+"يجب أن يبدأ رابط URL الخاص بـ Webhook بـ https:// (أو http:// للاختبارات)."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_webhook.py:0
+msgid "These fields can't be sent by webhook %(webhook)s: %(fields)s"
+msgstr "لا يمكن لـ Webhook %(webhook)s إرسال هذه الحقول: %(fields)s"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "These fields can't be written: %s"
+msgstr "لا يمكن الكتابة في هذه الحقول: %s"
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_endpoint__name
+msgid ""
+"URL segment of the endpoint: /api/v1/<route>. Lowercase letters, digits, - "
+"and _."
+msgstr ""
+"جزء رابط URL الخاص بنقطة النهاية: /api/v1/<route>. أحرف لاتينية صغيرة وأرقام"
+" و - و _."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Unknown domain operator %r."
+msgstr "معامل النطاق %r غير معروف."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Unknown or hidden fields: %s"
+msgstr "حقول غير معروفة أو مخفية: %s"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Unsupported operator %r."
+msgstr "المعامل %r غير مدعوم."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__allow_write
+msgid "Update"
+msgstr "تحديث"
+
+#. module: rest_api_connector
+#: model:ir.model.fields.selection,name:rest_api_connector.selection__rest_api_webhook_event__event__write
+msgid "Updated"
+msgstr "تم التحديث"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Updating records is not allowed on /%s."
+msgstr "تحديث السجلات غير مسموح به على /%s."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_webhook__secret
+msgid ""
+"Used to sign each delivery (HMAC-SHA256 of the body), sent in the X-Webhook-"
+"Signature header."
+msgstr ""
+"يُستخدم لتوقيع كل عملية إرسال (HMAC-SHA256 لمتن الطلب)، ويُرسَل التوقيع في "
+"الترويسة X-Webhook-Signature."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,help:rest_api_connector.field_rest_api_webhook__field_ids
+msgid "Values included in the payload. Empty: only the id."
+msgstr "القيم المضمّنة في الحمولة. فارغ: الحقل id فقط."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_webhook_event__webhook_id
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_event_view_search
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "Webhook"
+msgstr "Webhook"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_webhook.py:0
+msgid "Webhook %s: create and update"
+msgstr "Webhook %s: الإنشاء والتحديث"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_webhook.py:0
+msgid "Webhook %s: delete"
+msgstr "Webhook %s: الحذف"
+
+#. module: rest_api_connector
+#: model:ir.actions.act_window,name:rest_api_connector.action_rest_api_webhook
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_webhooks
+#: model:ir.ui.menu,name:rest_api_connector.menu_rest_api_webhooks_root
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_list
+msgid "Webhooks"
+msgstr "Webhooks"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_webhook.py:0
+msgid ""
+"Webhooks can't target internal addresses (%s). An administrator can allow it"
+" with the system parameter rest_api_connector.allow_private_urls."
+msgstr ""
+"لا يمكن لـ Webhooks استهداف عناوين داخلية (%s). يمكن للمدير السماح بذلك من "
+"خلال معيار النظام rest_api_connector.allow_private_urls."
+
+#. module: rest_api_connector
+#: model:ir.model.fields,field_description:rest_api_connector.field_rest_api_endpoint__writable_field_ids
+msgid "Writable Fields"
+msgstr "الحقول القابلة للكتابة"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "e.g. Sync new customers to the CRM"
+msgstr "مثال: مزامنة العملاء الجدد مع نظام CRM"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_client_view_form
+msgid "e.g. Web shop"
+msgstr "مثال: المتجر الإلكتروني"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "https://example.com/odoo-webhook"
+msgstr "https://example.com/odoo-webhook"
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_endpoint_view_form
+msgid "partners"
+msgstr "partners"
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "Relational fields are filtered by id: %r expects =, !=, in, not in, child_of or parent_of with ids."
+msgstr "تُصفّى الحقول العلائقية حسب المعرّف: يتطلب %r أحد العوامل =، !=، in، not in، child_of أو parent_of مع معرّفات."
+
+#. module: rest_api_connector
+#. odoo-python
+#: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
+msgid "%(field)s: unknown id(s) %(ids)s."
+msgstr "%(field)s: معرّفات غير معروفة %(ids)s."

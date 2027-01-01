@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rest_api_endpoint_view_list" model="ir.ui.view">
+        <field name="name">rest.api.endpoint.list</field>
+        <field name="model">rest.api.endpoint</field>
+        <field name="arch" type="xml">
+            <list string="Endpoints">
+                <field name="name" string="Route"/>
+                <field name="model_id"/>
+                <field name="allow_read"/>
+                <field name="allow_create"/>
+                <field name="allow_write"/>
+                <field name="allow_unlink"/>
+                <field name="field_ids" widget="many2many_tags" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rest_api_endpoint_view_form" model="ir.ui.view">
+        <field name="name">rest.api.endpoint.form</field>
+        <field name="model">rest.api.endpoint</field>
+        <field name="arch" type="xml">
+            <form string="Endpoint">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1 class="d-flex align-items-baseline" dir="ltr">
+                            <span class="text-muted fs-5 me-1">/api/v1/</span>
+                            <field name="name" placeholder="partners"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" options="{'no_create': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="domain" widget="domain" options="{'model': 'model_name', 'in_dialog': True}"
+                                   invisible="not model_name"/>
+                            <field name="max_limit"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Allowed operations">
+                            <field name="allow_read"/>
+                            <field name="allow_create"/>
+                            <field name="allow_write"/>
+                            <field name="allow_unlink"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fields" name="fields">
+                            <group>
+                                <field name="field_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                <field name="writable_field_ids" widget="many2many_tags" options="{'no_create': True}"
+                                       invisible="not allow_create and not allow_write"/>
+                            </group>
+                        </page>
+                        <page string="Documentation" name="doc">
+                            <field name="description" placeholder="Explain what this endpoint is for. Shown in the API documentation."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rest_api_endpoint" model="ir.actions.act_window">
+        <field name="name">Endpoints</field>
+        <field name="res_model">rest.api.endpoint</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Expose your first model</p>
+            <p>An endpoint publishes one model at /api/v1/&lt;route&gt;, with the fields and operations you choose.</p>
+        </field>
+    </record>
+</odoo>
