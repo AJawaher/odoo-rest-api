@@ -1068,3 +1068,8 @@ msgstr "تُصفّى الحقول العلائقية حسب المعرّف: يت
 #: code:addons/rest_api_connector/models/rest_api_endpoint.py:0
 msgid "%(field)s: unknown id(s) %(ids)s."
 msgstr "%(field)s: معرّفات غير معروفة %(ids)s."
+
+#. module: rest_api_connector
+#: model_terms:ir.ui.view,arch_db:rest_api_connector.rest_api_webhook_view_form
+msgid "Copy"
+msgstr "نسخ"
