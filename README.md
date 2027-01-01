@@ -14,6 +14,7 @@ and signed webhooks notify other systems when records change.
 
 - [Features](#features)
 - [Screenshots](#screenshots)
+- [Training videos and user guide](#training-videos-and-user-guide)
 - [Installation](#installation)
 - [Configuration](#configuration)
 - [Usage: calling the API](#usage-calling-the-api)
@@ -120,6 +121,20 @@ The test target refuses the `POST` with HTTP 405, so each delivery stays **Pendi
 The whole interface is translated into French and Arabic.
 
 ![API client form in Arabic, right-to-left layout](rest_api_connector/static/description/screenshots/09-client-form-arabic.png)
+
+## Training videos and user guide
+
+Short videos with an English voice-over and subtitles, and a user guide, attached to the
+[19.0.1.0 release](https://github.com/AJawaher/odoo-rest-api/releases/tag/v19.0.1.0):
+
+| Video | Length | What it shows |
+|---|---|---|
+| [1. API client and key](https://github.com/AJawaher/odoo-rest-api/releases/download/v19.0.1.0/01-api-client-key.mp4) | 1:30 | A client with its Run As user, rate limit and IP allow list; the key is shown once |
+| [2. Expose an endpoint](https://github.com/AJawaher/odoo-rest-api/releases/download/v19.0.1.0/02-expose-endpoint.mp4) | 2:05 | Contacts exposed with a base filter, allowed operations and writable fields |
+| [3. OpenAPI docs](https://github.com/AJawaher/odoo-rest-api/releases/download/v19.0.1.0/03-openapi-docs.mp4) | 1:59 | Swagger UI with the client's key: a search, a refused filter and a create, then the Request Log |
+| [4. Signed webhooks](https://github.com/AJawaher/odoo-rest-api/releases/download/v19.0.1.0/04-signed-webhooks.mp4) | 2:35 | SSRF refusal, signing secret, a queued delivery, retries and Retry Now |
+
+**User guide (PDF, 31 pages):** [rest-api-user-guide.pdf](https://github.com/AJawaher/odoo-rest-api/releases/download/v19.0.1.0/rest-api-user-guide.pdf)
 
 ## Installation
 
@@ -324,7 +339,7 @@ Example body (a creation followed by an update before delivery, merged into one 
 Any `2xx` response marks the event **Delivered**. Any other answer, a redirect or a network error schedules a retry after
 1, 5, 15, 60 and then 240 minutes. After the last retry, the event is marked **Failed**. A delivery whose host now resolves
 to an internal address is marked **Failed** at once. **Retry Now**, on a delivered or failed event, puts it back in the
-queue. Delivered events are removed after the retention period.
+queue; a failed event starts a new series of retries, with the same delivery ID. Delivered events are removed after the retention period.
 
 ### Verifying the signature (Python)
 
@@ -431,7 +446,7 @@ All routes use `auth="none"` and authenticate with the API key, except the publi
 
 ## Tests
 
-The module has 135 tests (`rest_api_connector/tests/`, 99% line coverage): authentication and key rotation, field,
+The module has 137 tests (`rest_api_connector/tests/`, 99% line coverage): authentication and key rotation, field,
 domain and order whitelists, base filter, pagination, access rights and record rules, delegation limits, rate limit,
 IP allow list, OpenAPI output, webhook queueing and coalescing, signatures, retries and backoff timing, SSRF
 protection, Read As rights, and regressions. Outgoing HTTP calls and DNS lookups are mocked.

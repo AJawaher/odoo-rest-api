@@ -119,6 +119,36 @@ class TestWebhooks(TransactionCase):
         event.action_retry()
         self.assertEqual(event.state, "pending")
 
+    def test_retry_now_starts_a_new_series_of_attempts(self):
+        """Was (before the fix): the attempts stayed at 6, so the first new failure
+        marked the delivery Failed again at once."""
+        self.env["res.partner"].create({"name": "Hook Test"})
+        event = self._events("create")
+        uuid = event.uuid
+        with patch(POST, return_value=fake_response(500)):
+            for _attempt in range(6):
+                event._deliver()
+            self.assertEqual(event.state, "failed")
+            event.action_retry()
+            self.assertEqual(event.attempts, 0)
+            event._deliver()
+        self.assertEqual(event.state, "pending", "the backoff schedule starts again")
+        self.assertEqual(event.attempts, 1)
+        self.assertEqual(event.uuid, uuid, "same delivery ID, so the receiver can detect a duplicate")
+
+    def test_update_fired_during_creation_becomes_the_creation(self):
+        """base_automation runs the update rule for writes made inside create() before
+        the create rule. Was (before the fix): an "Updated" delivery, then a separate
+        "Created" one, for the same new record."""
+        partner = self.env["res.partner"].create({"name": "Hook Test"})
+        self._events().unlink()
+        self.webhook.with_context(old_values={partner.id: {"name": "Hook Test"}})._enqueue(partner)
+        self.webhook.with_context(old_values=None)._enqueue(partner)
+        event = self._events()
+        self.assertEqual(len(event), 1)
+        self.assertEqual(event.event, "create")
+        self.assertEqual(event.payload["event"], "create")
+
     def test_network_errors_are_caught(self):
         self.env["res.partner"].create({"name": "Hook Test"})
         event = self._events("create")

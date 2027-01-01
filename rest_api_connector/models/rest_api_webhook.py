@@ -184,6 +184,11 @@ class RestApiWebhook(models.Model):
                 if existing:
                     existing.payload = self._build_payload(record, existing.event)
                     continue
+            elif kind == "create" and (existing := unsent.get((record.id, "write"))):
+                # writes made while the record is being created (for example by
+                # create() itself or a recomputation) fire the update rule first
+                existing.write({"event": "create", "payload": self._build_payload(record, "create")})
+                continue
             vals_list.append({
                 "webhook_id": self.id,
                 "event": kind,
@@ -285,6 +290,9 @@ class RestApiWebhookEvent(models.Model):
                     limit=10000).unlink()
 
     def action_retry(self):
+        """A failed delivery gets a new series of attempts, with the same delivery ID
+        so that the receiver can still tell a duplicate apart."""
+        self.filtered(lambda event: event.state == "failed").write({"attempts": 0})
         self.write({"state": "pending", "next_attempt": fields.Datetime.now()})
 
     def _deliver(self):
